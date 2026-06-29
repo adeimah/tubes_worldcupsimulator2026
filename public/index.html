@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏆 World Cup Simulator 2026</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <span class="brand-icon">🏆</span>
+                <span class="brand-text">World Cup <span class="brand-highlight">Simulator</span></span>
+                <span class="brand-badge">⚡ 2026</span>
+            </div>
+            <ul class="nav-menu">
+                <li><button class="nav-link active" data-page="home"><i class="fas fa-home"></i> Home</button></li>
+                <li><button class="nav-link" data-page="standings"><i class="fas fa-table"></i> Standings</button></li>
+                <li><button class="nav-link" data-page="matches"><i class="fas fa-futbol"></i> Matches</button></li>
+                <li><button class="nav-link" data-page="bracket"><i class="fas fa-trophy"></i> Bracket</button></li>
+                <li><button class="nav-link" data-page="admin" id="admin-nav-btn"><i class="fas fa-cog"></i> Admin</button></li>
+            </ul>
+            <!-- Logout Button (hidden by default) -->
+            <div id="logout-container" style="display:none;">
+                <button onclick="logout()" class="btn-logout"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <!-- ============================================ -->
+        <!-- HOME PAGE -->
+        <!-- ============================================ -->
+        <section id="home-page" class="page active">
+            <!-- Hero Section -->
+            <div class="hero-section">
+                <div class="hero-content">
+                    <div class="hero-badge">⚡ LIVE</div>
+                    <h1>World Cup <span class="hero-highlight">Simulator</span></h1>
+                    <p class="hero-subtitle">48 Teams · 12 Groups · 72 Matches · Road to Glory</p>
+                    <div class="hero-stats">
+                        <div class="hero-stat">
+                            <span class="stat-number" id="total-teams">48</span>
+                            <span class="stat-label">Teams</span>
+                        </div>
+                        <div class="hero-stat">
+                            <span class="stat-number" id="total-matches">72</span>
+                            <span class="stat-label">Matches</span>
+                        </div>
+                        <div class="hero-stat">
+                            <span class="stat-number" id="total-groups">12</span>
+                            <span class="stat-label">Groups</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="quick-stats">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-clock"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="played-matches">0</span>
+                        <span class="stat-label">Matches Played</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-chart-line"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="top-team">-</span>
+                        <span class="stat-label">Top Team</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-fire"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="top-scorer">-</span>
+                        <span class="stat-label">Top Scorer</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-flag-checkered"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="knockout-status">Group Stage</span>
+                        <span class="stat-label">Tournament Phase</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Standings Preview -->
+            <div class="section-header">
+                <h2><i class="fas fa-table"></i> Group Standings</h2>
+                <a href="#" onclick="showPage('standings')" class="view-all">View All →</a>
+            </div>
+            <div id="home-standings-container">
+                <div class="loading-spinner">Loading standings...</div>
+            </div>
+
+            <!-- Upcoming Matches -->
+            <div class="section-header">
+                <h2><i class="fas fa-calendar-alt"></i> Upcoming Matches</h2>
+                <a href="#" onclick="showPage('matches')" class="view-all">View All →</a>
+            </div>
+            <div id="home-matches-container">
+                <div class="loading-spinner">Loading matches...</div>
+            </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- STANDINGS PAGE -->
+        <!-- ============================================ -->
+        <section id="standings-page" class="page">
+            <div class="page-header">
+                <h2><i class="fas fa-table"></i> Group Standings</h2>
+                <p class="page-subtitle">Live standings updated in real-time</p>
+            </div>
+            <div id="standings-container">
+                <div class="loading-spinner">Loading standings...</div>
+            </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- MATCHES PAGE -->
+        <!-- ============================================ -->
+        <section id="matches-page" class="page">
+            <div class="page-header">
+                <h2><i class="fas fa-futbol"></i> Fixtures & Results</h2>
+                <p class="page-subtitle">All matches from group stage to knockout</p>
+            </div>
+            <div id="matches-container">
+                <div class="loading-spinner">Loading matches...</div>
+            </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- BRACKET PAGE -->
+        <!-- ============================================ -->
+        <section id="bracket-page" class="page">
+            <div class="page-header">
+                <h2><i class="fas fa-trophy"></i> Knockout Bracket</h2>
+                <p class="page-subtitle">The road to the final</p>
+            </div>
+            <div id="bracket-container">
+                <div class="empty-state">
+                    <div class="empty-icon">🏆</div>
+                    <p>No knockout matches yet</p>
+                    <span>Advance to knockout stage first</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- ADMIN PAGE (Protected) -->
+        <!-- ============================================ -->
+        <section id="admin-page" class="page">
+            <!-- Login Form (shown when not logged in) -->
+            <div id="admin-login-form" class="admin-login-container">
+                <div class="admin-login-card">
+                    <div class="admin-login-header">
+                        <span class="login-icon">🔐</span>
+                        <h2>Admin Login</h2>
+                        <p>Enter your credentials to access the admin panel</p>
+                    </div>
+                    <div class="admin-login-body">
+                        <div class="login-input-group">
+                            <label><i class="fas fa-user"></i> Username / Email</label>
+                            <input type="text" id="admin-username" placeholder="Enter username" class="form-input" value="admin">
+                        </div>
+                        <div class="login-input-group">
+                            <label><i class="fas fa-lock"></i> Password</label>
+                            <input type="password" id="admin-password" placeholder="Enter password" class="form-input">
+                        </div>
+                        <button onclick="adminLogin()" class="btn-primary btn-block"><i class="fas fa-sign-in-alt"></i> Login</button>
+                        <div id="admin-login-status"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin Dashboard (shown when logged in) -->
+            <div id="admin-dashboard" style="display:none;">
+                <div class="page-header">
+                    <h2><i class="fas fa-cog"></i> Admin Panel</h2>
+                    <p class="page-subtitle">Manage your tournament</p>
+                </div>
+                
+                <div class="admin-grid">
+                    <div class="admin-card glass-card">
+                        <div class="admin-card-header">
+                            <span class="card-icon">⚙️</span>
+                            <h3>Tournament Management</h3>
+                        </div>
+                        <div class="admin-card-body">
+                            <button onclick="setupTournament()" class="btn-success btn-block"><i class="fas fa-calendar-plus"></i> Generate Group Fixtures</button>
+                            <button onclick="advanceTournament()" class="btn-warning btn-block"><i class="fas fa-forward"></i> Advance to Knockout</button>
+                            <button onclick="resetTournament()" class="btn-danger btn-block"><i class="fas fa-undo"></i> Reset Tournament</button>
+                        </div>
+                    </div>
+
+                    <div class="admin-card glass-card">
+                        <div class="admin-card-header">
+                            <span class="card-icon">📝</span>
+                            <h3>Input Match Result</h3>
+                        </div>
+                        <div class="admin-card-body">
+                            <select id="match-select" class="form-select">
+                                <option value="">Select a match...</option>
+                            </select>
+                            <div class="score-input-group">
+                                <input type="number" id="score-a" placeholder="Score A" min="0" class="form-input score-input">
+                                <span class="score-vs">VS</span>
+                                <input type="number" id="score-b" placeholder="Score B" min="0" class="form-input score-input">
+                            </div>
+                            <button onclick="updateMatchResult()" class="btn-primary btn-block"><i class="fas fa-check"></i> Submit Score</button>
+                            <div id="match-result-status"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>🏆 World Cup Simulator 2026 &bull; Built with <i class="fas fa-heart" style="color:#f5c842;"></i></p>
+    </footer>
+
+    <script>
+        // ============================================
+        // KONFIGURASI
+        // ============================================
+        const API_BASE = 'http://localhost:5000/api';
+        let token = localStorage.getItem('token') || null;
+        let isAdmin = localStorage.getItem('isAdmin') === 'true';
+
+        // ============================================
+        // NAVIGASI
+        // ============================================
+        document.querySelectorAll('.nav-link').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.nav-link').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                const page = this.dataset.page;
+                
+                // Jika klik Admin dan belum login, tetap tampilkan login form
+                if (page === 'admin') {
+                    showPage('admin');
+                } else {
+                    showPage(page);
+                }
+            });
+        });
+
+        function showPage(page) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(`${page}-page`).classList.add('active');
+            
+            // Update active nav
+            document.querySelectorAll('.nav-link').forEach(b => {
+                b.classList.toggle('active', b.dataset.page === page);
+            });
+            
+            if (page === 'home') loadHome();
+            if (page === 'standings') loadStandings();
+            if (page === 'matches') loadMatches();
+            if (page === 'bracket') loadBracket();
+            if (page === 'admin') handleAdminPage();
+        }
+
+        // ============================================
+        // ADMIN LOGIN / LOGOUT
+        // ============================================
+        function handleAdminPage() {
+            if (isAdmin && token) {
+                // Show dashboard, hide login
+                document.getElementById('admin-login-form').style.display = 'none';
+                document.getElementById('admin-dashboard').style.display = 'block';
+                document.getElementById('logout-container').style.display = 'block';
+                loadMatchesForAdmin();
+            } else {
+                // Show login, hide dashboard
+                document.getElementById('admin-login-form').style.display = 'block';
+                document.getElementById('admin-dashboard').style.display = 'none';
+                document.getElementById('logout-container').style.display = 'none';
+                document.getElementById('admin-login-status').innerHTML = '';
+            }
+        }
+
+        async function adminLogin() {
+            const username = document.getElementById('admin-username').value;
+            const password = document.getElementById('admin-password').value;
+            const statusDiv = document.getElementById('admin-login-status');
+            
+            if (!username || !password) {
+                statusDiv.className = 'error';
+                statusDiv.innerHTML = '<i class="fas fa-exclamation-circle"></i> Please enter both username and password';
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_BASE}/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ password })
+                });
+                
+                const data = await response.json();
+                
+                if (!response.ok) {
+                    throw new Error(data.error || 'Invalid credentials');
+                }
+                
+                token = data.token;
+                isAdmin = true;
+                localStorage.setItem('token', token);
+                localStorage.setItem('isAdmin', 'true');
+                
+                statusDiv.className = 'success';
+                statusDiv.innerHTML = '<i class="fas fa-check-circle"></i> Login successful! Redirecting...';
+                
+                setTimeout(() => {
+                    handleAdminPage();
+                    loadMatchesForAdmin();
+                    // Update UI
+                    document.querySelector('.nav-link[data-page="admin"]').textContent = '🔧 Admin';
+                }, 500);
+                
+            } catch (error) {
+                statusDiv.className = 'error';
+                statusDiv.innerHTML = `<i class="fas fa-exclamation-circle"></i> ${error.message}`;
+            }
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('token');
+                localStorage.removeItem('isAdmin');
+                token = null;
+                isAdmin = false;
+                document.getElementById('logout-container').style.display = 'none';
+                document.getElementById('admin-dashboard').style.display = 'none';
+                document.getElementById('admin-login-form').style.display = 'block';
+                document.getElementById('admin-login-status').innerHTML = '';
+                // Update nav
+                document.querySelector('.nav-link[data-page="admin"]').textContent = '🔧 Admin';
+                showPage('home');
+            }
+        }
+
+        // ============================================
+        // API HELPER
+        // ============================================
+        async function apiCall(endpoint, options = {}) {
+            const headers = {
+                'Content-Type': 'application/json',
+                ...options.headers
+            };
+            
+            if (token) {
+                headers['Authorization'] = `Bearer ${token}`;
+            }
+            
+            const url = `${API_BASE}${endpoint}`;
+            console.log('📡 Fetching:', url);
+            
+            const response = await fetch(url, {
+                ...options,
+                headers
+            });
+            
+            console.log('📡 Response status:', response.status);
+            
+            if (!response.ok) {
+                const error = await response.json().catch(() => ({}));
+                throw new Error(error.error || `HTTP ${response.status}`);
+            }
+            
+            return response.json();
+        }
+
+        // ============================================
+        // COUNTRY FLAGS MAP
+        // ============================================
+        const flagMap = {
+            'Mexico': '🇲🇽',
+            'South Africa': '🇿🇦',
+            'South Korea': '🇰🇷',
+            'Czech Republic': '🇨🇿',
+            'Brazil': '🇧🇷',
+            'Serbia': '🇷🇸',
+            'Switzerland': '🇨🇭',
+            'Cameroon': '🇨🇲',
+            'England': '🏴',
+            'Iran': '🇮🇷',
+            'USA': '🇺🇸',
+            'Wales': '🏴',
+            'Argentina': '🇦🇷',
+            'Saudi Arabia': '🇸🇦',
+            'Mexico D': '🇲🇽',
+            'Poland': '🇵🇱',
+            'France': '🇫🇷',
+            'Australia': '🇦🇺',
+            'Denmark': '🇩🇰',
+            'Tunisia': '🇹🇳',
+            'Spain': '🇪🇸',
+            'Germany': '🇩🇪',
+            'Japan': '🇯🇵',
+            'Costa Rica': '🇨🇷',
+            'Belgium': '🇧🇪',
+            'Canada': '🇨🇦',
+            'Morocco': '🇲🇦',
+            'Croatia': '🇭🇷',
+            'Portugal': '🇵🇹',
+            'Ghana': '🇬🇭',
+            'Uruguay': '🇺🇾',
+            'South Korea H': '🇰🇷',
+            'Netherlands': '🇳🇱',
+            'Senegal': '🇸🇳',
+            'Ecuador': '🇪🇨',
+            'Qatar': '🇶🇦',
+            'Italy': '🇮🇹',
+            'Nigeria': '🇳🇬',
+            'Peru': '🇵🇪',
+            'Australia J': '🇦🇺',
+            'Colombia': '🇨🇴',
+            'Egypt': '🇪🇬',
+            'Scotland': '🏴',
+            'Ukraine': '🇺🇦',
+            'Sweden': '🇸🇪',
+            'Algeria': '🇩🇿',
+            'Paraguay': '🇵🇾',
+            'New Zealand': '🇳🇿'
+        };
+
+        function getFlag(teamName) {
+            return flagMap[teamName] || '🏳️';
+        }
+
+        function formatTeamWithFlag(teamName) {
+            const flag = getFlag(teamName);
+            return `${flag} ${teamName}`;
+        }
+
+        // ============================================
+        // HOME PAGE
+        // ============================================
+        async function loadHome() {
+            try {
+                await loadHomeStandings();
+                await loadHomeMatches();
+                await loadHomeStats();
+            } catch (error) {
+                console.error('Error loading home:', error);
+            }
+        }
+
+        async function loadHomeStandings() {
+            try {
+                const standings = await apiCall('/groups/standings');
+                const container = document.getElementById('home-standings-container');
+                container.innerHTML = '';
+                
+                if (!standings || standings.length === 0) {
+                    container.innerHTML = `<div class="empty-state"><p>No standings available</p></div>`;
+                    return;
+                }
+
+                const topGroups = standings.slice(0, 2);
+                
+                topGroups.forEach(group => {
+                    const div = document.createElement('div');
+                    div.className = 'group-card-mini';
+                    
+                    let html = `
+                        <div class="group-card-mini-header">
+                            <span class="group-badge-mini">Group ${group.group}</span>
+                        </div>
+                        <div class="group-card-mini-body">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Team</th>
+                                        <th>P</th>
+                                        <th>GD</th>
+                                        <th>Pts</th>
+                                    </tr>
+                                </thead>
+                                <tbody>`;
+                    
+                    group.standings.slice(0, 4).forEach((team, idx) => {
+                        const rankClass = idx === 0 ? 'rank-1' : idx === 1 ? 'rank-2' : '';
+                        const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : '';
+                        const flag = getFlag(team.team);
+                        html += `<tr class="${rankClass}">
+                            <td>${medal || team.rank}</td>
+                            <td><strong>${flag} ${team.team}</strong></td>
+                            <td>${team.played}</td>
+                            <td>${team.goalDiff}</td>
+                            <td><span class="points-badge">${team.points}</span></td>
+                        </tr>`;
+                    });
+                    
+                    html += `</tbody></table></div>`;
+                    div.innerHTML = html;
+                    container.appendChild(div);
+                });
+            } catch (error) {
+                console.error('Error loading home standings:', error);
+            }
+        }
+
+        async function loadHomeMatches() {
+            try {
+                const matches = await apiCall('/matches');
+                const container = document.getElementById('home-matches-container');
+                container.innerHTML = '';
+                
+                if (!matches || matches.length === 0) {
+                    container.innerHTML = `<div class="empty-state"><p>No matches scheduled</p></div>`;
+                    return;
+                }
+
+                const upcoming = matches.filter(m => m.status === 'scheduled').slice(0, 4);
+                
+                if (upcoming.length === 0) {
+                    container.innerHTML = `<div class="empty-state"><p>All matches completed! 🎉</p></div>`;
+                    return;
+                }
+
+                upcoming.forEach(match => {
+                    const div = document.createElement('div');
+                    div.className = 'match-card-mini';
+                    const flagA = getFlag(match.teamA);
+                    const flagB = getFlag(match.teamB);
+                    div.innerHTML = `
+                        <div class="match-card-mini-info">
+                            <span class="match-group">${match.groupName ? `Group ${match.groupName}` : 'Knockout'}</span>
+                            <div class="match-teams-mini">
+                                <span class="team-name-mini">${flagA} ${match.teamA}</span>
+                                <span class="team-vs-mini">vs</span>
+                                <span class="team-name-mini">${flagB} ${match.teamB}</span>
+                            </div>
+                        </div>
+                        <div class="match-card-mini-status">
+                            <span class="match-status-mini status-scheduled">⏳ Upcoming</span>
+                        </div>
+                    `;
+                    container.appendChild(div);
+                });
+            } catch (error) {
+                console.error('Error loading home matches:', error);
+            }
+        }
+
+        async function loadHomeStats() {
+            try {
+                const matches = await apiCall('/matches');
+                const played = matches.filter(m => m.status === 'finished').length;
+                document.getElementById('played-matches').textContent = played;
+
+                const knockout = matches.filter(m => m.phase === 'knockout');
+                if (knockout.length > 0) {
+                    document.getElementById('knockout-status').textContent = '🏆 Knockout Stage';
+                } else if (played > 0) {
+                    document.getElementById('knockout-status').textContent = '⚽ Group Stage';
+                } else {
+                    document.getElementById('knockout-status').textContent = '📋 Not Started';
+                }
+
+                try {
+                    const standings = await apiCall('/groups/standings');
+                    let bestTeam = null;
+                    let bestPoints = -1;
+                    standings.forEach(group => {
+                        if (group.standings && group.standings.length > 0) {
+                            const top = group.standings[0];
+                            if (top.points > bestPoints) {
+                                bestPoints = top.points;
+                                bestTeam = top.team;
+                            }
+                        }
+                    });
+                    document.getElementById('top-team').textContent = bestTeam ? `${getFlag(bestTeam)} ${bestTeam}` : '-';
+                } catch (e) {}
+
+                document.getElementById('top-scorer').textContent = '-';
+
+            } catch (error) {
+                console.error('Error loading stats:', error);
+            }
+        }
+
+        // ============================================
+        // STANDINGS
+        // ============================================
+        async function loadStandings() {
+            try {
+                const standings = await apiCall('/groups/standings');
+                const container = document.getElementById('standings-container');
+                container.innerHTML = '';
+                
+                if (!standings || standings.length === 0) {
+                    container.innerHTML = `
+                        <div class="empty-state">
+                            <div class="empty-icon">📋</div>
+                            <p>No standings available</p>
+                            <span>Please generate fixtures first</span>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                standings.forEach(group => {
+                    const div = document.createElement('div');
+                    div.className = 'group-card';
+                    
+                    let html = `
+                        <div class="group-card-header">
+                            <span class="group-badge">Group ${group.group}</span>
+                            <span class="group-status">${group.standings.length} teams</span>
+                        </div>
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Team</th>
+                                        <th>P</th>
+                                        <th>W</th>
+                                        <th>D</th>
+                                        <th>L</th>
+                                        <th>GF</th>
+                                        <th>GA</th>
+                                        <th>GD</th>
+                                        <th>Pts</th>
+                                    </tr>
+                                </thead>
+                                <tbody>`;
+                    
+                    group.standings.forEach((team, idx) => {
+                        const rankClass = idx === 0 ? 'rank-1' : idx === 1 ? 'rank-2' : '';
+                        const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : '';
+                        const flag = getFlag(team.team);
+                        html += `<tr class="${rankClass}">
+                            <td><span class="rank-badge">${medal || team.rank}</span></td>
+                            <td><strong>${flag} ${team.team}</strong></td>
+                            <td>${team.played}</td>
+                            <td>${team.won}</td>
+                            <td>${team.drawn}</td>
+                            <td>${team.lost}</td>
+                            <td>${team.goalsFor}</td>
+                            <td>${team.goalsAgainst}</td>
+                            <td>${team.goalDiff}</td>
+                            <td><span class="points-badge">${team.points}</span></td>
+                        </tr>`;
+                    });
+                    
+                    html += `</tbody></table></div>`;
+                    div.innerHTML = html;
+                    container.appendChild(div);
+                });
+            } catch (error) {
+                document.getElementById('standings-container').innerHTML = 
+                    `<div class="error-state">❌ Error: ${error.message}</div>`;
+            }
+        }
+
+        // ============================================
+        // MATCHES
+        // ============================================
+        async function loadMatches() {
+            try {
+                const matches = await apiCall('/matches');
+                const container = document.getElementById('matches-container');
+                container.innerHTML = '';
+                
+                if (!matches || matches.length === 0) {
+                    container.innerHTML = `
+                        <div class="empty-state">
+                            <div class="empty-icon">⚽</div>
+                            <p>No matches scheduled</p>
+                            <span>Please generate fixtures first</span>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                const groupMatches = matches.filter(m => m.phase === 'group');
+                const knockoutMatches = matches.filter(m => m.phase === 'knockout');
+                
+                if (groupMatches.length > 0) {
+                    const groups = {};
+                    groupMatches.forEach(m => {
+                        if (!groups[m.groupName]) groups[m.groupName] = [];
+                        groups[m.groupName].push(m);
+                    });
+                    
+                    const groupDiv = document.createElement('div');
+                    groupDiv.innerHTML = `<div class="section-title">Group Stage</div>`;
+                    
+                    for (const [group, groupMatchList] of Object.entries(groups)) {
+                        const groupContainer = document.createElement('div');
+                        groupContainer.className = 'group-card';
+                        groupContainer.innerHTML = `
+                            <div class="group-card-header">
+                                <span class="group-badge">Group ${group}</span>
+                                <span class="group-status">${groupMatchList.length} matches</span>
+                            </div>
+                        `;
+                        const matchList = document.createElement('div');
+                        matchList.className = 'match-list';
+                        groupMatchList.forEach(match => {
+                            matchList.innerHTML += renderMatchCard(match);
+                        });
+                        groupContainer.appendChild(matchList);
+                        groupDiv.appendChild(groupContainer);
+                    }
+                    container.appendChild(groupDiv);
+                }
+                
+                if (knockoutMatches.length > 0) {
+                    const koDiv = document.createElement('div');
+                    koDiv.innerHTML = `<div class="section-title">Knockout Stage</div>`;
+                    
+                    const rounds = {};
+                    knockoutMatches.forEach(m => {
+                        const round = m.round || 1;
+                        if (!rounds[round]) rounds[round] = [];
+                        rounds[round].push(m);
+                    });
+                    
+                    const roundNames = {
+                        1: 'Round of 32',
+                        2: 'Round of 16',
+                        3: 'Quarter Finals',
+                        4: 'Semi Finals',
+                        5: '🏆 Final'
+                    };
+                    
+                    for (const [round, roundMatches] of Object.entries(rounds)) {
+                        const roundDiv = document.createElement('div');
+                        roundDiv.className = 'group-card';
+                        roundDiv.innerHTML = `
+                            <div class="group-card-header">
+                                <span class="group-badge">${roundNames[round] || `Round ${round}`}</span>
+                            </div>
+                        `;
+                        const matchList = document.createElement('div');
+                        matchList.className = 'match-list';
+                        roundMatches.forEach(match => {
+                            matchList.innerHTML += renderMatchCard(match);
+                        });
+                        roundDiv.appendChild(matchList);
+                        koDiv.appendChild(roundDiv);
+                    }
+                    container.appendChild(koDiv);
+                }
+            } catch (error) {
+                document.getElementById('matches-container').innerHTML = 
+                    `<div class="error-state">❌ Error: ${error.message}</div>`;
+            }
+        }
+
+        function renderMatchCard(match) {
+            const statusClass = match.status === 'finished' ? 'status-finished' : 'status-scheduled';
+            const statusLabel = match.status === 'finished' ? '✅ Finished' : '⏳ Scheduled';
+            const scoreDisplay = match.status === 'finished' 
+                ? `<span class="match-score-final">${match.scoreA} - ${match.scoreB}</span>`
+                : `<span class="match-score-vs">vs</span>`;
+            const flagA = getFlag(match.teamA);
+            const flagB = getFlag(match.teamB);
+            
+            return `
+                <div class="match-card">
+                    <div class="match-teams">
+                        <span class="team-name">${flagA} ${match.teamA}</span>
+                        <span class="team-vs">vs</span>
+                        <span class="team-name">${flagB} ${match.teamB}</span>
+                    </div>
+                    <div class="match-result">
+                        ${scoreDisplay}
+                        <span class="match-status ${statusClass}">${statusLabel}</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ============================================
+        // BRACKET
+        // ============================================
+        async function loadBracket() {
+            try {
+                const bracket = await apiCall('/bracket');
+                const container = document.getElementById('bracket-container');
+                container.innerHTML = '';
+                
+                if (!bracket || Object.keys(bracket).length === 0) {
+                    container.innerHTML = `
+                        <div class="empty-state">
+                            <div class="empty-icon">🏆</div>
+                            <p>No knockout matches yet</p>
+                            <span>Advance to knockout stage first</span>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                const roundNames = {
+                    1: 'Round of 32',
+                    2: 'Round of 16',
+                    3: 'Quarter Finals',
+                    4: 'Semi Finals',
+                    5: '🏆 Final'
+                };
+                
+                for (const [round, matches] of Object.entries(bracket)) {
+                    const roundDiv = document.createElement('div');
+                    roundDiv.className = 'bracket-round';
+                    roundDiv.innerHTML = `<div class="bracket-round-title">${roundNames[round] || `Round ${round}`}</div>`;
+                    
+                    matches.forEach(match => {
+                        const scoreDisplay = match.status === 'finished' 
+                            ? `<span class="match-score-final">${match.scoreA} - ${match.scoreB}</span>`
+                            : `<span class="match-score-vs">TBD</span>`;
+                        const flagA = getFlag(match.teamA);
+                        const flagB = getFlag(match.teamB);
+                        
+                        roundDiv.innerHTML += `
+                            <div class="bracket-match">
+                                <div class="bracket-teams">
+                                    <span class="team-name">${flagA} ${match.teamA}</span>
+                                    <span class="team-vs">vs</span>
+                                    <span class="team-name">${flagB} ${match.teamB}</span>
+                                </div>
+                                <div class="bracket-score">${scoreDisplay}</div>
+                            </div>
+                        `;
+                    });
+                    
+                    container.appendChild(roundDiv);
+                }
+            } catch (error) {
+                document.getElementById('bracket-container').innerHTML = 
+                    `<div class="error-state">❌ Error: ${error.message}</div>`;
+            }
+        }
+
+        // ============================================
+        // ADMIN - Protected Functions
+        // ============================================
+        function checkAdminAccess() {
+            if (!isAdmin || !token) {
+                alert('Please login to access admin panel');
+                showPage('home');
+                return false;
+            }
+            return true;
+        }
+
+        async function loadMatchesForAdmin() {
+            if (!checkAdminAccess()) return;
+            try {
+                const matches = await apiCall('/matches');
+                const select = document.getElementById('match-select');
+                select.innerHTML = '<option value="">Select a match...</option>';
+                
+                matches.forEach(match => {
+                    if (match.status === 'scheduled') {
+                        const option = document.createElement('option');
+                        option.value = match.id;
+                        const flagA = getFlag(match.teamA);
+                        const flagB = getFlag(match.teamB);
+                        option.textContent = `${flagA} ${match.teamA} vs ${flagB} ${match.teamB} (${match.phase})`;
+                        select.appendChild(option);
+                    }
+                });
+            } catch (error) {
+                console.error('Error loading matches for admin:', error);
+            }
+        }
+
+        async function updateMatchResult() {
+            if (!checkAdminAccess()) return;
+            
+            const matchId = document.getElementById('match-select').value;
+            const scoreA = parseInt(document.getElementById('score-a').value);
+            const scoreB = parseInt(document.getElementById('score-b').value);
+            const statusDiv = document.getElementById('match-result-status');
+            
+            if (!matchId) {
+                statusDiv.className = 'error';
+                statusDiv.textContent = 'Please select a match';
+                return;
+            }
+            
+            if (isNaN(scoreA) || isNaN(scoreB) || scoreA < 0 || scoreB < 0) {
+                statusDiv.className = 'error';
+                statusDiv.textContent = 'Please enter valid scores (non-negative integers)';
+                return;
+            }
+            
+            try {
+                const result = await apiCall(`/matches/${matchId}/result`, {
+                    method: 'PUT',
+                    body: JSON.stringify({ scoreA, scoreB })
+                });
+                
+                statusDiv.className = 'success';
+                const flagA = getFlag(result.teamA);
+                const flagB = getFlag(result.teamB);
+                statusDiv.textContent = `✅ ${flagA} ${result.teamA} ${result.scoreA} - ${result.scoreB} ${flagB} ${result.teamB}`;
+                
+                loadMatchesForAdmin();
+                document.getElementById('score-a').value = '';
+                document.getElementById('score-b').value = '';
+                
+                loadStandings();
+                loadMatches();
+                loadHome();
+            } catch (error) {
+                statusDiv.className = 'error';
+                statusDiv.textContent = `❌ ${error.message}`;
+            }
+        }
+
+        async function setupTournament() {
+            if (!checkAdminAccess()) return;
+            try {
+                const result = await apiCall('/tournament/setup', {
+                    method: 'POST'
+                });
+                alert(`✅ ${result.message}\nCreated ${result.matchesCreated} matches`);
+                loadMatchesForAdmin();
+                loadMatches();
+                loadStandings();
+                loadHome();
+            } catch (error) {
+                alert(`❌ Error: ${error.message}`);
+            }
+        }
+
+        async function advanceTournament() {
+            if (!checkAdminAccess()) return;
+            try {
+                const result = await apiCall('/tournament/advance', {
+                    method: 'POST'
+                });
+                alert(`✅ ${result.message}\nCreated ${result.matchesCreated} knockout matches`);
+                loadMatchesForAdmin();
+                loadMatches();
+                loadBracket();
+                loadHome();
+            } catch (error) {
+                alert(`❌ Error: ${error.message}`);
+            }
+        }
+
+        async function resetTournament() {
+            if (!checkAdminAccess()) return;
+            if (!confirm('⚠️ Are you sure you want to reset the tournament?')) {
+                return;
+            }
+            
+            try {
+                const result = await apiCall('/tournament/reset', {
+                    method: 'DELETE'
+                });
+                alert(`✅ ${result.message}`);
+                loadMatchesForAdmin();
+                loadMatches();
+                loadStandings();
+                loadBracket();
+                loadHome();
+            } catch (error) {
+                alert(`❌ Error: ${error.message}`);
+            }
+        }
+
+        // ============================================
+        // LOAD INITIAL PAGE
+        // ============================================
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('🚀 App started!');
+            console.log('🔐 Admin status:', isAdmin ? 'Logged in' : 'Logged out');
+            
+            // Check admin status on load
+            if (isAdmin && token) {
+                document.getElementById('logout-container').style.display = 'block';
+                document.querySelector('.nav-link[data-page="admin"]').textContent = '🔧 Admin';
+            }
+            
+            showPage('home');
+        });
+    </script>
+</body>
+</html>

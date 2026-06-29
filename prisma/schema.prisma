@@ -1,0 +1,62 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql" // atau "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Team {
+  id        Int      @id @default(autoincrement())
+  name      String   @db.VarChar(100)
+  code      String   @unique @db.VarChar(3)
+  groupName String   @map("group_name") @db.VarChar(1)
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  homeMatches  Match[] @relation("HomeTeam")
+  awayMatches  Match[] @relation("AwayTeam")
+  groupStandings GroupStanding[]
+
+  @@map("teams")
+}
+
+model Match {
+  id        Int       @id @default(autoincrement())
+  teamAId   Int       @map("team_a_id")
+  teamBId   Int       @map("team_b_id")
+  scoreA    Int?      @map("score_a")
+  scoreB    Int?      @map("score_b")
+  phase     String    @db.VarChar(20) // "group" or "knockout"
+  status    String    @default("scheduled") @db.VarChar(20) // "scheduled" or "finished"
+  round     Int?      // Untuk knockout: 1=16 besar, 2=quarter, 3=semi, 4=final
+  groupName String?   @map("group_name") @db.VarChar(1) // Untuk fase grup
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+
+  teamA Team @relation("HomeTeam", fields: [teamAId], references: [id])
+  teamB Team @relation("AwayTeam", fields: [teamBId], references: [id])
+
+  @@unique([teamAId, teamBId, phase, groupName])
+  @@map("matches")
+}
+
+model GroupStanding {
+  id            Int     @id @default(autoincrement())
+  teamId        Int     @map("team_id")
+  groupName     String  @map("group_name") @db.VarChar(1)
+  played        Int     @default(0)
+  won           Int     @default(0)
+  drawn         Int     @default(0)
+  lost          Int     @default(0)
+  goalsFor      Int     @default(0) @map("goals_for")
+  goalsAgainst  Int     @default(0) @map("goals_against")
+  goalDiff      Int     @default(0) @map("goal_diff")
+  points        Int     @default(0)
+
+  team Team @relation(fields: [teamId], references: [id])
+
+  @@unique([teamId, groupName])
+  @@map("group_standings")
+}
